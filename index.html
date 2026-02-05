@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Just One Thing 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(120deg,#ffdde1,#ee9ca7);
+  font-family:system-ui;
+  overflow:hidden;
+}
+
+.box{
+  background:white;
+  padding:30px 25px;
+  border-radius:20px;
+  text-align:center;
+  width:300px;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  z-index:10;
+}
+
+h2{margin-bottom:20px}
+
+button{
+  padding:10px 22px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+  margin:6px;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#ddd;
+  position:absolute;
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:10px;
+  height:10px;
+  animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  font-size:24px;
+  animation:pop 2s ease-out forwards;
+}
+
+@keyframes pop{
+  0%{transform:scale(0);opacity:0}
+  50%{opacity:1}
+  100%{transform:scale(2) translateY(-150px);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+  <h2 id="question">Ek honest sawaal poochu? 🙂</h2>
+  <button id="yes" onclick="yes()">Yes</button>
+  <button id="no" onclick="no()">No</button>
+</div>
+
+<script>
+let steps=[
+  "Tumhe surprises pasand hain? 🎁",
+  "Thoda sa pagalpan chalega? 😜",
+  "Aakhri sawaal… pakka honest rehna 😳",
+  "Do you love me? 💖"
+];
+
+let noTexts=[
+  "Are you sure? 😳",
+  "Soch lo ek baar 🥺",
+  "Sach me no? 😢",
+  "Maan jao na 🙈",
+  "Itna bhi bura nahi hoon 😅",
+  "Last chance 😬",
+  "Ab to haan bol do 😭",
+  "Pakka no? 😐",
+  "Dil toot raha hai 💔",
+  "Okay… phir se socho 😌"
+];
+
+let step=0, noIndex=0;
+let q=document.getElementById("question");
+let noBtn=document.getElementById("no");
+
+function yes(){
+  if(step < steps.length){
+    q.innerText = steps[step];
+    step++;
+  } else {
+    finalYes();
+  }
+}
+
+function no(){
+  q.innerText = noTexts[noIndex];
+  noIndex++; if(noIndex>=noTexts.length) noIndex=0;
+
+  let x=Math.random()*220-110;
+  let y=Math.random()*220-110;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function finalYes(){
+  document.getElementById("box").innerHTML=`
+    <h2>Mujhe pata tha 😌💖</h2>
+    <p>You just made my day 🥰</p>
+  `;
+  confetti();
+  hearts();
+}
+
+function confetti(){
+  for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},80%,60%)`;
+    c.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+function hearts(){
+  for(let i=0;i<15;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top=(50+Math.random()*20)+"vh";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>
